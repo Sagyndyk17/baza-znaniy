@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>База знаний</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="База знаний">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffe3dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#ffe3dc;--ink:#1a1817;--mute:#6b5a53;--teal:#0d7680}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1512;--ink:#f3e9e4;--mute:#b3a299;--teal:#3aa9b2}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+#splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);text-align:center;transition:opacity .35s}
+#splash img{width:96px;height:96px;border-radius:22px}
+#splash b{display:block;font-size:22px;margin-top:14px}
+#splash span{display:block;color:var(--mute);margin-top:4px}
+#splash.gone{opacity:0;pointer-events:none}
+#off{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);text-align:center}
+#retry{margin-top:16px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:600}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+</head>
+<body>
+<div id="splash" role="status"><div><img src="icon-192.png" alt=""><b>База знаний</b><span id="st">Загрузка…</span><button id="retry" type="button" hidden>Повторить</button></div></div>
+<iframe id="app" title="База знаний" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycby-gLvZXJtJN_kaIrpXnGqzr29-Afp0tvJ9mWjFGbEcRaFoX4xc19Ih4rrb29todrRsBQ/exec"></iframe>
+<p id="off" hidden>Нет подключения к интернету</p>
+<script>
+{
+const splash=document.getElementById('splash'),app=document.getElementById('app'),st=document.getElementById('st'),retry=document.getElementById('retry'),off=document.getElementById('off');
+let loaded=false;
+app.addEventListener('load',()=>{loaded=true;setTimeout(()=>splash.classList.add('gone'),600)});
+setTimeout(()=>{if(!loaded){st.textContent=navigator.onLine?'Загрузка занимает больше обычного…':'Нет подключения к интернету';retry.hidden=false}},15000);
+retry.addEventListener('click',()=>location.reload());
+const net=()=>{off.hidden=navigator.onLine};
+addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
