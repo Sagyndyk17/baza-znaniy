@@ -44,6 +44,11 @@ retry.addEventListener('click',()=>location.reload());
 const net=()=>{off.hidden=navigator.onLine};
 addEventListener('online',net);addEventListener('offline',net);net();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// пароль базы знаний хранится здесь, в памяти приложения: так он не теряется между запусками
+const KEY='kb_pass',GU=/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+addEventListener('message',e=>{if(!GU.test(e.origin)||!e.data||typeof e.data!=='object')return;
+  try{if(e.data.kb==='get')e.source.postMessage({kb:'pass',v:localStorage.getItem(KEY)||''},e.origin);
+  else if(e.data.kb==='set'){const v=String(e.data.v||'').slice(0,100);v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}}catch(x){}});
 }
 </script>
 </body>

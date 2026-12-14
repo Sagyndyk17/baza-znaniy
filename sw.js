@@ -1,6 +1,6 @@
 // Оболочка приложения «База знаний»: хранит в телефоне только саму оболочку и значки.
 // Ответы всегда приходят с сервера, поэтому для вопросов нужен интернет.
-const CACHE = 'bz-shell-v2';
+const CACHE = 'bz-shell-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
